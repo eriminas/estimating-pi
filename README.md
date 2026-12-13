@@ -1,68 +1,68 @@
 # estimating-pi
  
-Notebooks for estimating π with classical Monte Carlo, quantum random numbers and quantum amplitude estimation (QAE), including runs on IBM quantum hardware.
+Notebooks para estimar π com Monte Carlo clássico, números aleatórios quânticos e estimação quântica de amplitude (QAE), incluindo execuções em hardware quântico da IBM.
  
-This repository is the supplementary material of an article submitted to the *Revista Brasileira de Ensino de Física* (RBEF). It uses the estimation of π to ask whether quantum methods offer an advantage over classical ones, and under which conditions. Each experiment compares the methods under a different criterion:
+Este repositório é o material suplementar de um artigo submetido à *Revista Brasileira de Ensino de Física* (RBEF). A estimativa de π é usada para investigar se métodos quânticos oferecem vantagem sobre os clássicos, e em que condições. Cada experimento compara os métodos segundo um critério diferente:
  
-| Criterion | Result |
+| Critério | Resultado |
 |---|---|
-| Same geometric resolution (14 bits per coordinate) | Classical and quantum estimates are statistically indistinguishable; both converge to the grid value, not to π |
-| Same budget of random bits | An optimal resolution exists, and it does not depend on the origin of the bits |
-| Same number of oracle queries (ideal simulation) | QAE error scales close to M⁻¹, against M⁻¹ᐟ² for Monte Carlo, but QAE does not remove the discretization bias |
-| Real hardware (`ibm_fez`, 156 qubits) | Qubit imbalance with no measurable effect on π; the QAE signal approaches noise from 98 two-qubit gates on |
+| Mesma resolução geométrica (14 bits por coordenada) | As estimativas clássica e quântica são estatisticamente indistinguíveis; ambas convergem para o valor do grid, e não para π |
+| Mesmo orçamento de bits aleatórios | Existe uma resolução ótima, e ela não depende da origem dos bits |
+| Mesmo número de consultas ao oráculo (simulação ideal) | O erro da QAE decai com expoente próximo de −1 no número de consultas, contra −1/2 do Monte Carlo, mas a QAE não corrige o viés de discretização |
+| Hardware real (`ibm_fez`, 156 qubits) | Desbalanceamento dos qubits sem efeito mensurável em π; o sinal da QAE se aproxima do ruído a partir de 98 portas de dois qubits |
  
-The notebooks are written in **Portuguese** and organized as laboratory guides for teachers and students. The theory, equations and full discussion are in the article.
+Os notebooks estão organizados como guias de laboratório para professores e estudantes. A fundamentação teórica, as equações e a discussão completa estão no artigo.
  
 ## Notebooks
  
-| Notebook | Content | Runtime |
+| Notebook | Conteúdo | Tempo de execução |
 |---|---|---|
-| `Exper1_MesmaResolucao.ipynb` | Experiment 1: pseudorandom generator vs. ideal quantum circuit at the same resolution; discretization bias; sensitivity to bit imbalance | about 1 min |
-| `Exper2_MesmaEntropia.ipynb` | Experiment 2: fixed budget of random bits; bias, variance and mean squared error; optimal resolution | 1 to 2 min |
-| `Exper3_QAE_OraculoCirculo.ipynb` | Experiment 3: circle oracle, Grover rotation, four QAE variants vs. Monte Carlo, effect of noise | about 25 min (about 6 min with `R = 5`) |
-| `Exper4_Hardware_IBM.ipynb` | Experiment 4: quantum random numbers and QAE on an IBM processor; local rehearsal, real hardware, or re-analysis of the recorded data | 2 to 5 min locally; about 1 min of QPU on hardware |
-| `Exper5_Figuras_Ruido_Hardware.ipynb` | Generates the noise and hardware figures of the article (600 dpi) from the recorded data | under 1 min |
+| `Exper1_MesmaResolucao.ipynb` | Experimento 1: gerador pseudoaleatório × circuito quântico ideal com a mesma resolução; viés de discretização; sensibilidade ao desbalanceamento dos bits | cerca de 1 min |
+| `Exper2_MesmaEntropia.ipynb` | Experimento 2: orçamento fixo de bits aleatórios; viés, variância e erro quadrático médio; resolução ótima | 1 a 2 min |
+| `Exper3_QAE_OraculoCirculo.ipynb` | Experimento 3: oráculo do círculo, rotação de Grover, quatro variantes de QAE × Monte Carlo, efeito do ruído | cerca de 25 min (cerca de 6 min com `R = 5`) |
+| `Exper4_Hardware_IBM.ipynb` | Experimento 4: números aleatórios quânticos e QAE em um processador IBM; ensaio local, hardware real ou reanálise dos dados gravados | 2 a 5 min no ensaio; cerca de 1 min de QPU no hardware |
+| `Exper5_Figuras_Ruido_Hardware.ipynb` | Gera as figuras de ruído e de hardware do artigo (600 dpi) a partir dos dados gravados | menos de 1 min |
  
-Every notebook follows the same structure:
+Todos os notebooks seguem a mesma estrutura:
  
-1. **Pense antes de executar**: guiding questions and predictions to answer before running anything.
-2. **Implementação**: commented code, with an explanation of each step and of its editable parameters.
-3. **Análise dos resultados**: plots and tables with reading questions; the interpretation is collapsed until opened.
-4. **Desafio**: exercises and open investigations.
-5. **Notas para o professor**: expected answers. Remove this section before handing a notebook to students, if you wish.
+1. **Pense antes de executar:** perguntas norteadoras e previsões, a responder antes de executar qualquer célula.
+2. **Implementação:** código comentado, com a explicação de cada passo e dos parâmetros editáveis.
+3. **Análise dos resultados:** gráficos e tabelas com perguntas de leitura; a interpretação fica recolhida até ser aberta.
+4. **Desafio:** exercícios e propostas de investigação.
+5. **Notas para o professor:** respostas esperadas. Esta seção pode ser removida antes de entregar o notebook aos estudantes.
  
-All notebooks keep the outputs of the reference run, so they can be studied without being executed.
+Todos os notebooks guardam as saídas da execução de referência, de modo que podem ser estudados sem ser executados.
  
-## Data files
+## Arquivos de dados
  
-The result files written by the notebooks are included, so every figure and table of the article can be reproduced without rerunning the experiments or using quantum hardware.
+Os arquivos de resultados gravados pelos notebooks estão incluídos. Assim, todas as figuras e tabelas do artigo podem ser reproduzidas sem refazer os experimentos nem usar hardware quântico.
  
-| File | Written by | Content |
+| Arquivo | Gerado por | Conteúdo |
 |---|---|---|
-| `exp1_resumo.csv`, `exp1_runs.csv`, `exp1_vies_vs_bits.csv`, `exp1_sensibilidade_delta.csv` | Notebook 1 | Summary statistics, the 1000 estimates of each model, bias vs. bits, sensitivity to bit imbalance |
-| `exp2_mse_vs_bits.csv` | Notebook 2 | Bias, standard deviation and RMSE vs. bits per coordinate |
-| `exp3_qae_varredura.csv`, `exp3_recursos_portas.csv`, `exp3_ruido_fakefez.csv` | Notebook 3 | QAE vs. Monte Carlo sweep, two-qubit gate counts, estimates under the `FakeFez` noise model |
-| `exp4_hardware_dados_hardware.npz` | Notebook 4 (hardware) | Raw bits and QAE counts from `ibm_fez` (100 000 shots × 140 qubits; 10 000 shots per Grover depth), with job IDs |
-| `exp4_qrng_por_qubit_hardware.csv`, `exp4_pi_hardware_hardware.csv`, `exp4_qae_hardware_hardware.csv` | Notebook 4 (hardware) | Per-qubit imbalance, π from hardware bits, QAE estimates |
-| `exp4_hardware_dados_ensaio.npz` and the three `*_ensaio.csv` files | Notebook 4 (local rehearsal) | The same analyses on the simulated `FakeFez` processor |
+| `exp1_resumo.csv`, `exp1_runs.csv`, `exp1_vies_vs_bits.csv`, `exp1_sensibilidade_delta.csv` | Notebook 1 | Estatísticas-resumo, as 1000 estimativas de cada modelo, viés em função dos bits, sensibilidade ao desbalanceamento |
+| `exp2_mse_vs_bits.csv` | Notebook 2 | Viés, desvio-padrão e RMSE em função dos bits por coordenada |
+| `exp3_qae_varredura.csv`, `exp3_recursos_portas.csv`, `exp3_ruido_fakefez.csv` | Notebook 3 | Varredura QAE × Monte Carlo, contagem de portas de dois qubits, estimativas com o modelo de ruído do `FakeFez` |
+| `exp4_hardware_dados_hardware.npz` | Notebook 4 (hardware) | Bits brutos e contagens da QAE no `ibm_fez` (100 000 shots × 140 qubits; 10 000 shots por profundidade de Grover), com os IDs dos jobs |
+| `exp4_qrng_por_qubit_hardware.csv`, `exp4_pi_hardware_hardware.csv`, `exp4_qae_hardware_hardware.csv` | Notebook 4 (hardware) | Desbalanceamento por qubit, π com bits do hardware, estimativas da QAE |
+| `exp4_hardware_dados_ensaio.npz` e os três arquivos `*_ensaio.csv` | Notebook 4 (ensaio local) | As mesmas análises no processador simulado `FakeFez` |
  
-Notebook 4 saves its files without the `_hardware` / `_ensaio` suffix. The suffixes were added afterwards to keep the results of both modes. If you run notebook 4 yourself, rename its output accordingly before using it in notebook 5.
+O notebook 4 grava seus arquivos sem os finais `_hardware` e `_ensaio`. Esses finais foram acrescentados depois, para guardar os resultados dos dois modos. Se você executar o notebook 4, renomeie os arquivos gerados antes de usá-los no notebook 5.
  
-## How to run
+## Como executar
  
-### Google Colab (recommended)
+### Google Colab (recomendado)
  
-Open a notebook directly from this repository:
+Abra um notebook diretamente deste repositório:
  
 ```
 https://colab.research.google.com/github/eriminas/estimating-pi/blob/main/<notebook>.ipynb
 ```
  
-Notebooks 1 to 4 begin with a step that installs the required packages; run it, then run the cells in order. Notebook 5 asks you to upload the data files it needs if they are not in the working folder.
+Os notebooks 1 a 4 começam com um passo que instala as bibliotecas necessárias; execute-o e depois execute as células em ordem. O notebook 5 pede o envio dos arquivos de dados que estiverem faltando na pasta de trabalho.
  
-### Locally
+### Localmente
  
-Clone the repository and keep the notebooks and data files in the same folder:
+Clone o repositório e mantenha os notebooks e os arquivos de dados na mesma pasta:
  
 ```bash
 git clone https://github.com/eriminas/estimating-pi.git
@@ -71,33 +71,33 @@ pip install numpy scipy pandas matplotlib qiskit qiskit-aer qiskit-algorithms qi
 jupyter lab
 ```
  
-### IBM quantum hardware
+### Hardware quântico da IBM
  
-Notebook 4 runs in three modes, set in its first step:
+O notebook 4 tem três modos, escolhidos no seu primeiro passo:
  
-| Mode | Setting | Cost |
+| Modo | Configuração | Custo |
 |---|---|---|
-| Local rehearsal (default) | `USE_REAL_HARDWARE = False` | No account, no QPU time |
-| Real hardware | `USE_REAL_HARDWARE = True` and an IBM Quantum token | About 1 min of QPU time |
-| Re-analysis of the recorded data | `USE_REAL_HARDWARE = False`, `OUT_FILE = "exp4_hardware_dados_hardware.npz"`, and skip the execution step | No QPU time |
+| Ensaio local (padrão) | `USE_REAL_HARDWARE = False` | Sem conta e sem tempo de QPU |
+| Hardware real | `USE_REAL_HARDWARE = True` e um token da IBM Quantum | Cerca de 1 min de QPU |
+| Reanálise dos dados gravados | `USE_REAL_HARDWARE = False`, `OUT_FILE = "exp4_hardware_dados_hardware.npz"` e sem executar o passo de execução | Sem tempo de QPU |
  
-For the real-hardware mode, store your token in Colab's *Secrets* under the name `IBM_QUANTUM_TOKEN`, or save it with `QiskitRuntimeService.save_account(...)` outside Colab. Never write the token in a notebook.
+Para o modo de hardware real, guarde o token nos *Secrets* do Colab com o nome `IBM_QUANTUM_TOKEN` ou, fora do Colab, salve-o com `QiskitRuntimeService.save_account(...)`. Nunca escreva o token em um notebook.
  
-## Reproducibility
+## Reprodutibilidade
  
-Random seeds are fixed (`SEED = 2026`), so rerunning notebooks 1 to 3 should reproduce the recorded outputs, up to small differences between library versions. Hardware results depend on the processor's calibration and will differ from run to run.
+As sementes aleatórias são fixas (`SEED = 2026`). Reexecutar os notebooks 1 a 3 deve reproduzir as saídas gravadas, salvo pequenas diferenças entre versões das bibliotecas. Resultados de hardware dependem da calibração do processador e variam de uma execução para outra.
  
-## Citation
+## Como citar
  
-If you use this material, please cite the article:
+Se usar este material, cite o artigo:
  
 ```
-[Authors]. Estimativa de π com métodos clássicos e quânticos: uma investigação sobre
+[Autores]. Estimativa de π com métodos clássicos e quânticos: uma investigação sobre
 vantagem quântica organizada como sequência didática baseada em problemas.
-Revista Brasileira de Ensino de Física (submitted).
+Revista Brasileira de Ensino de Física (submetido).
 ```
  
-## License
+## Licença
  
-Released under the MIT License. See `LICENSE`.
+Distribuído sob a licença MIT. Veja o arquivo `LICENSE`.
  
